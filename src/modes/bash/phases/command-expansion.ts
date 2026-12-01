@@ -58,6 +58,7 @@ const setCommandExpansion = (xp: Expansion, token: TokenIf, options: Options) =>
     commandAST = bashParser(command, {
       unterminatedHereDocuments: options.unterminatedHereDocuments,
       resolveAlias: options.resolveAlias,
+      deferTildeExpansion: options.deferTildeExpansion,
       posix: options.posix,
       substitution: true,
     });

@@ -270,4 +270,19 @@ fi`;
       }],
     }]);
   });
+
+  await t.step('a deferred tilde is marked inside the substitution, and the process substitution', () => {
+    const result = bashParser('echo $(cat ~/a) <(ls ~)', { deferTildeExpansion: true });
+    const [command, process] = (result as any).commands[0].suffix;
+    utils.checkResults(command.expansion[0].commandAST.commands[0].suffix, [{
+      type: 'Word',
+      text: '~/a',
+      expansion: [{ type: 'TildeExpansion', value: '', loc: { start: 0, end: 0 } }],
+    }]);
+    utils.checkResults(process.expansion[0].commandAST.commands[0].suffix, [{
+      type: 'Word',
+      text: '~',
+      expansion: [{ type: 'TildeExpansion', value: '', loc: { start: 0, end: 0 } }],
+    }]);
+  });
 });
